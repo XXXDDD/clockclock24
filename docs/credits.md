@@ -12,7 +12,7 @@ The [MIT license](../LICENSE) covers the original Shizhen code and its accompany
 
 **ClockClock** 和 **A million Times** 的原作为 Humans since 1982 的作品。时阵是独立开发的非官方软件，依据公开影像中的针位推算动作。README 的画面由时阵自身渲染，预览缩短了换时过程。
 
-[Design notes · 各款设计记录](models.md) · [Product references · 原作出处](../product.md#完整经典型号目录) · [Measurements · 观察数据](../artifacts/README.md)
+[Design notes · 各款设计记录](models.md) · [Product references · 原作出处](product.md#完整经典型号目录) · [Measurements · 观察数据](../artifacts/README.md)
 
 ## Third parties · 第三方
 

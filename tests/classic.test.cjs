@@ -205,7 +205,7 @@ test('compact selectors group CCL under 24 and contain every available preset', 
 });
 
 test('product progress and generated model lists stay in sync with the complete collection', () => {
-  const product = fs.readFileSync(require.resolve('../product.md'), 'utf8');
+  const product = fs.readFileSync(require.resolve('../docs/product.md'), 'utf8');
   const recorded = product.split('<!-- BEGIN:CLASSIC-CATALOG -->')[1]?.split('<!-- END:CLASSIC-CATALOG -->')[0].trim();
   assert.equal(recorded?.replace(/\r\n/g, '\n'), Collection.markdown());
   for (const [category, page] of [['circular', 'circular.html'], ['landscape', 'clockclock24.html'], ['portrait', 'portrait.html']]) {

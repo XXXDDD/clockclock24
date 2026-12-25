@@ -2,6 +2,8 @@
 
 网页调试台、在线展厅、Lively Wallpaper、Wallpaper Engine 与 Android 共用型号、预设和 Canvas 运行时。各平台分别处理界面、存储、事件和打包。为兼容已有项目，JavaScript 命名空间保留 `Timeform`，桌面安装包保留 `TIMEFORM` 文件名前缀。
 
+[核心架构](architect.md) · [产品定义](product.md)
+
 ## 依赖方向
 
 ```mermaid

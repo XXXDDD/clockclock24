@@ -62,7 +62,7 @@ function markdown() {
   const counts = summary();
   const tables = Object.entries(categories).map(([category, label]) => {
     const stats = summary(category);
-    const rows = groups(category).flatMap(group => group.entries.map(entry => `| ${group.name} | ${editionLabel(entry)} | **${entry.implementation ? '已实现' : '待实现'}** | [官方产品页](${entry.reference}) | ${entry.implementation ? `[设计说明](${entry.designPath})` : '网页占位，未实现'} |`)).join('\n');
+    const rows = groups(category).flatMap(group => group.entries.map(entry => `| ${group.name} | ${editionLabel(entry)} | **${entry.implementation ? '已实现' : '待实现'}** | [官方产品页](${entry.reference}) | ${entry.implementation ? `[设计说明](../${entry.designPath})` : '网页占位，未实现'} |`)).join('\n');
     return `### ${label}（${stats.total} 款：${stats.implemented} 已实现／${stats.planned} 待实现）\n\n| 型号 | 经典版本 | 网页状态 | 原设计 | 设计与实现 |\n| --- | --- | --- | --- | --- |\n${rows}`;
   }).join('\n\n');
   return `当前完整清单共 **${counts.total} 款**，其中 **${counts.implemented} 款已实现、${counts.planned} 款待实现**。状态按具体型号与版本计算：同型号的其他颜色、针臂材质或编排不因已有一个版本完成就视为已实现。\n\n${tables}`;

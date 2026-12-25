@@ -59,6 +59,6 @@ The gallery groups ClockClock L with ClockClock 24. Its ID remains `clockclockl`
 
 展厅把 ClockClock L 归入 ClockClock 24 系列，ID 仍为 `clockclockl`（末尾是小写 L）。
 
-[Catalog · 源码目录](../src/catalog/collection.js) · [Design references · 原作出处](../product.md#完整经典型号目录) · [How it works · 实现原理](how-it-works.md)
+[Catalog · 源码目录](../src/catalog/collection.js) · [Design references · 原作出处](product.md#完整经典型号目录) · [How it works · 实现原理](how-it-works.md)
 
 Shizhen is an independent software interpretation of ClockClock and A million Times by Humans since 1982. 时阵参考 Humans since 1982 的作品独立开发，属非官方实现。

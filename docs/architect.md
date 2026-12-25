@@ -2,9 +2,9 @@
 
 ## 跨平台公共入口
 
-当前结构和接入示例见 [跨平台架构与接入](docs/platform-architecture.md)。`src/catalog/` 拥有原作预设与参考动作，`src/core/` 拥有宿主无关的配置解析与播放会话，`src/runtime/` 拥有共享 Canvas 渲染及可替换的浏览器环境。网页调试台、网站嵌入、Lively、Wallpaper Engine 和 Android 通过这些公共层复用同一型号实现。平台只拥有界面、存储、事件转换和打包。
+当前结构和接入示例见 [跨平台架构与接入](platform-architecture.md)。`src/catalog/` 拥有原作预设与参考动作，`src/core/` 拥有宿主无关的配置解析与播放会话，`src/runtime/` 拥有共享 Canvas 渲染及可替换的浏览器环境。网页调试台、网站嵌入、Lively、Wallpaper Engine 和 Android 通过这些公共层复用同一型号实现。平台只拥有界面、存储、事件转换和打包。
 
-[在线展厅](https://xxxddd.github.io/clockclock24/)由 `showcase/` 构建，加载 `runtime/timeform.js`。其他网站可按[嵌入示例](docs/embedding.md)挂载独立预览。Lively 全集、Wallpaper Engine 和 [Android](android/README.zh-CN.md) 共用播放会话。两款桌面宿主的[原生验收记录](docs/native-validation.md)列出了验证范围。旧五型号 Lively 保留原有配置契约。
+[在线展厅](https://xxxddd.github.io/clockclock24/)由 `showcase/` 构建，加载 `runtime/timeform.js`。其他网站可按[嵌入示例](embedding.md)挂载独立预览。Lively 全集、Wallpaper Engine 和 [Android](../android/README.zh-CN.md) 共用播放会话。两款桌面宿主的[原生验收记录](native-validation.md)列出了验证范围。旧五型号 Lively 保留原有配置契约。
 
 ## 架构方向
 
@@ -12,9 +12,9 @@
 
 每个型号独立定义布局、字形、外观、动画及参数，不预设型号之间可以复用设计。通用层只承担稳定的基础能力，不能反过来限制型号表现。
 
-网页版产品范围以 `product.md` 的原作预设目录为准。`src/catalog/classic.js` 在型号注册与工作台之间建立每个预设的默认配色、几何与参考动作，同时开放原始型号的完整参数。所有恢复、URL 参数、导入、保存及渲染输入经过同一校验规则，自定义修改保留，原作默认值不被覆盖。Lively 平台继续使用自身原有配置契约。
+网页版产品范围以 [product.md](product.md) 的原作预设目录为准。`src/catalog/classic.js` 在型号注册与工作台之间建立每个预设的默认配色、几何与参考动作，同时开放原始型号的完整参数。所有恢复、URL 参数、导入、保存及渲染输入经过同一校验规则，自定义修改保留，原作默认值不被覆盖。Lively 平台继续使用自身原有配置契约。
 
-`src/catalog/collection.js` 独立记录完整产品目录，工作台选择器 HTML 由 `src/web/classic-catalog.js` 生成：30 个官方产品链接对应 30 个具体版本，均已绑定实现和设计文件。构建器按类别生成型号和预设两个选择器，前后箭头仅切换当前型号的预设。原设计链接与证据说明放在预览下方折叠区。`product.md` 的清单与状态通过同一目录数据核对。
+`src/catalog/collection.js` 独立记录完整产品目录，工作台选择器 HTML 由 `src/web/classic-catalog.js` 生成：30 个官方产品链接对应 30 个具体版本，均已绑定实现和设计文件。构建器按类别生成型号和预设两个选择器，前后箭头仅切换当前型号的预设。原设计链接与证据说明放在预览下方折叠区。[product.md](product.md) 的清单与状态通过同一目录数据核对。
 
 目录和工作台选择器均按 `group` 展示，ClockClock L 归入 ClockClock 24，并以「CCL · Tidal」作为预设。`family` 保留实现归属，CCL 的实现 ID、独立几何、保存键和旧链接仍为 `clockclockl`。界面共 9 个型号分组，底层仍有 10 套型号实现及校准基准。
 
@@ -36,13 +36,13 @@
 
 ## 文档边界
 
-- `product.md`：产品定位、范围与通用能力。
-- `architect.md`：代码边界、基础设施和接入方式。
+- [product.md](product.md)：产品定位、范围与通用能力。
+- `docs/architect.md`：代码边界、基础设施和接入方式。
 - 型号目录内的 `design.md`：该型号的参考、具体设计、动画流程、调试依据与验收要求。
 
 型号细节只在各自设计文件中维护，总文档保留入口。新增型号逐一补充设计，再决定实现方式。
 
-现有十个大型号均有独立设计文件，入口见 `product.md`。新补充的 [ClockClock L Tidal](src/models/clockclockl/design.md) 与 [AMT96 Bjarke Ingels](src/models/amt96/design.md) 分别记录剪辑补足边界和完整原片时间线。各大型号使用自身目录内的动画、绘制和设置；大阵列按实际观察选择复用或修正 3 × 6／5 × 6 字形。AMT72v 独立维护六列相位、逐针双速成型及银色针臂，原片对照从已在旋转的姿态开始，常规换时另补拆字开头。AMT288 White 独立维护环弧、半径延迟、开合相位和整理转向，不以 AMT120 的参数代替。壁纸的既有动画适配继续独立，配置直接使用原有 AMT 基础，避免网页重制改变平台默认值。
+现有十个大型号均有独立设计文件，入口见 [product.md](product.md)。新补充的 [ClockClock L Tidal](../src/models/clockclockl/design.md) 与 [AMT96 Bjarke Ingels](../src/models/amt96/design.md) 分别记录剪辑补足边界和完整原片时间线。各大型号使用自身目录内的动画、绘制和设置；大阵列按实际观察选择复用或修正 3 × 6／5 × 6 字形。AMT72v 独立维护六列相位、逐针双速成型及银色针臂，原片对照从已在旋转的姿态开始，常规换时另补拆字开头。AMT288 White 独立维护环弧、半径延迟、开合相位和整理转向，不以 AMT120 的参数代替。壁纸的既有动画适配继续独立，配置直接使用原有 AMT 基础，避免网页重制改变平台默认值。
 
 ## 共享基础
 
@@ -62,7 +62,7 @@
 
 工作台在「自定义 → 表盘效果」公开「盘面光影」与「指针效果」两个独立选择，并按每个预设保存到原有 v2 配置。`appearance` 与 `handAppearance` 缺省均为 `auto`，两者支持显式 `original` 或 `sculpted`；指针的 `follow` 继续支持随盘面模式切换。缺失字段的旧配置采用材质默认，有明确选择的旧配置保留覆盖。「恢复材质默认效果」与恢复预设会将两项恢复为 `auto`；配色和动作的单项恢复保持效果选择。便携配置保留两个字段，当前原生宿主菜单暂不公开实验入口。原作预设目录、参考动画与效果模式分别管理。
 
-各型号的长针尖基准、短／长默认比例及固定绘制通道由自己的绘制器和设置定义；材质包装继承本型号比例，不使用统一等长的 49.3 基准。量测和范围见[长短针比例校准](src/models/hand-proportions.md)。配置导出附带 `handGeometryVersion: 1`，旧等长默认值按型号迁移，其他自定义比例保留。
+各型号的长针尖基准、短／长默认比例及固定绘制通道由自己的绘制器和设置定义；材质包装继承本型号比例，不使用统一等长的 49.3 基准。量测和范围见[长短针比例校准](../src/models/hand-proportions.md)。配置导出附带 `handGeometryVersion: 1`，旧等长默认值按型号迁移，其他自定义比例保留。
 
 平行斜线与共同扫动的两端按绘制器 `longLane` 分配长短针，不能仅用数字笔画的通道序号判断朝向。同一列的长针同向、短针反向；列间相位仍由各型号编排决定。归队到归位持续使用固定物理身份，不在绘制时交换长度；最终字形、双速归位通道、显隐同步保留。独立开合与散相轨迹继续使用各自的运动通道。
 
