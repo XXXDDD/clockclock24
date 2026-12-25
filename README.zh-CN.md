@@ -11,16 +11,12 @@
   <a href="README.md">English</a>
 </p>
 
-<a name="clock-white"></a>
-
-<a href="https://xxxddd.github.io/clockclock24/">
+<a href="https://xxxddd.github.io/clockclock24/?edition=amt72-white">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock.jpg">
     <img src="docs/media/clock-white.svg" width="100%" alt="打开在线时钟。72 个白色表盘上的黑色指针从中心向外漾开，把 09:40 拼成 09:41。">
   </picture>
 </a>
-
-<p align="center"><strong>白色</strong> &nbsp; · &nbsp; <a href="#clock-black">黑色 →</a></p>
 
 <a href="docs/models.md"><img src="docs/media/gallery.jpg" width="100%" alt="浏览全部款式。圆形 61c Zephyr、横屏 144 Black、竖排 72v Tidal 同时显示 09:41。"></a>
 
@@ -40,17 +36,6 @@
 壁纸默认铺满屏幕。桌面端开启「自定义配色」后，修改「背景板」即可换色。关闭「板面铺满屏幕」可显示画布背景。两种模式都能调整表盘大小、位置和留白。
 
 </details>
-
-<a name="clock-black"></a>
-
-<a href="https://xxxddd.github.io/clockclock24/">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock-black.jpg">
-    <img src="docs/media/clock-black.svg" width="100%" alt="打开在线时钟。72 个黑色表盘上的白色指针从中心向外漾开，把 09:40 拼成 09:41。">
-  </picture>
-</a>
-
-<p align="center"><a href="#clock-white">← 白色</a> &nbsp; · &nbsp; <strong>黑色</strong></p>
 
 ## 从指针到数字
 

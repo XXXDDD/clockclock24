@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "时阵 · Shizhen",
+  "short_name": "时阵",
+  "description": "30 款动态时钟，指针转动，拼出下一分钟。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eeece6",
+  "theme_color": "#eeece6",
+  "icons": [
+    { "src": "assets/brand/shizhen-preview.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/brand/shizhen.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/brand/shizhen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/brand/shizhen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

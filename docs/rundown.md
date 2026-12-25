@@ -4,6 +4,7 @@
 - 网页和桌面壁纸目录统一生成到 `dist/`。GitHub Actions 验证通过后将网页发布到原站点根路径，`dist/release.json` 和 `dist/release-notes.md` 保留原路径。
 - 现行下载保留在 `downloads/`。两个中文名旧包归档于 `downloads/legacy/`，部署时也复制到站点根路径。请勿用新版本覆盖旧包。
 - 暂存新增文件后，运行 `npm run stage:pages -- <新目录>` 可以检查发布内容。脚本只复制 Git 跟踪的文件，并核对安装包和旧 ZIP 的 SHA-256。
+- 展厅的 `manifest.webmanifest` 与 `sw.js` 由 `npm run build` 写入 `dist/`。缓存版本由展厅资源和离线脚本的内容决定。发布后先联网打开一次，再断网刷新带 `?edition=` 的链接，确认仍能切换表盘。壁纸下载仍需联网。
 - 版本只改 `package.json.version`，并在本文件补一节同名版本记录。
 - 本机需 Node 18+、JDK 21、Android SDK 36；Gradle 使用仓库内 wrapper。Android 发布必须沿用已有签名密钥（本机 `~/.codex/signing/timeform/` 或 `TIMEFORM_KEYSTORE` 等环境变量），禁止将密钥和密码提交到仓库。
 - 执行 `npm run release:prepare`：统一生成品牌矢量图标、演示页、调试页、两种桌面壁纸 ZIP 和签名 Android APK，运行测试、Android lint 与一致性检查，输出含三个文件 SHA-256 的 `dist/release.json` 和 `dist/release-notes.md`。APK 版本与 `package.json.version` 同步。

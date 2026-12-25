@@ -42,10 +42,13 @@ function verify(url, expected) {
 for (const url of [
   'index.html', 'clockclock24.html', 'portrait.html', 'circular.html', 'gallery.js', 'gallery.css',
   'presentation.js', 'runtime/timeform.js', 'assets/brand/shizhen.svg', 'assets/lively.webp',
+  'manifest.webmanifest', 'sw.js', 'assets/brand/shizhen-180.png', 'docs/media/social-preview.jpg',
   'assets/wallpaper-engine.svg', 'lively-complete/index.html', 'lively-wallpaper/index.html',
   'wallpaper/index.html', 'wallpaper/configure.html', 'wallpaper-engine/index.html',
   'downloads/TIMEFORM-wallpaper.html', 'dist/release.json', 'dist/release-notes.md'
 ]) verify(url);
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist/manifest.webmanifest'), 'utf8'));
+for (const icon of manifest.icons) verify(icon.src);
 for (const [name, digest] of Object.entries(legacy)) verify(name, digest);
 const { assets } = require('../dist/release.json');
 for (const name of ['TIMEFORM-Lively.zip', 'TIMEFORM-WallpaperEngine.zip', 'Shizhen-Android.apk']) {

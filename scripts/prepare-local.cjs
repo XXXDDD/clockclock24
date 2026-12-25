@@ -12,7 +12,9 @@ function mirror(source, target = 'dist/' + source) {
   fs.copyFileSync(path.join(root, source), file, fs.constants.COPYFILE_EXCL);
 }
 
-mirror('assets/brand/shizhen.svg');
+for (const file of fs.readdirSync(path.join(root, 'assets/brand'))) {
+  if (/^shizhen[-\w]*\.(png|svg)$/.test(file)) mirror('assets/brand/' + file);
+}
 for (const directory of ['assets', 'runtime']) {
   for (const file of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
     if (file.isFile()) mirror(directory + '/' + file.name);

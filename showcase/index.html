@@ -13,12 +13,53 @@
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#4b4b4b' : '#eeece6';
     })();
   </script>
-  <title>时阵</title>
+  <title>时阵 Shizhen · 30 款动态时钟 | Kinetic Clocks</title>
+  <meta name="description" content="数十枚表盘的指针一起转动，拼出下一分钟。在线体验 30 款动态时钟，或下载 Windows 和 Android 动态壁纸。Explore 30 kinetic clocks and live wallpapers.">
+  <link rel="canonical" href="https://xxxddd.github.io/clockclock24/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://xxxddd.github.io/clockclock24/">
+  <meta property="og:title" content="时阵 Shizhen · 30 Kinetic Clocks">
+  <meta property="og:description" content="指针转动，拼出下一分钟。Watch analog hands form digital time.">
+  <meta property="og:image" content="https://xxxddd.github.io/clockclock24/docs/media/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="时阵 · Shizhen — 24 white dials showing 12:34">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xxxddd.github.io/clockclock24/docs/media/social-preview.jpg">
+  <meta name="twitter:image:alt" content="时阵 · Shizhen — 24 white dials showing 12:34">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "时阵",
+      "alternateName": "Shizhen",
+      "url": "https://xxxddd.github.io/clockclock24/",
+      "image": "https://xxxddd.github.io/clockclock24/docs/media/social-preview.jpg",
+      "description": "30 kinetic clocks whose analog hands form digital time, with live wallpapers for Windows and Android.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "XXXDDD", "url": "https://github.com/XXXDDD" },
+      "sameAs": "https://github.com/XXXDDD/clockclock24"
+    }
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/shizhen-180.png">
+  <meta name="apple-mobile-web-app-title" content="时阵">
   <link rel="icon" href="assets/brand/shizhen.svg">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="../runtime/timeform.js"></script>
   <script defer src="presentation.js"></script>
   <script defer src="gallery.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .catch(error => console.warn('Offline clock unavailable:', error.name));
+      }, { once: true });
+    }
+  </script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

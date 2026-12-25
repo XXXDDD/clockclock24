@@ -8,7 +8,7 @@ The [MIT license](../LICENSE) covers the original Shizhen code and its accompany
 
 ## Design · 设计
 
-[Humans since 1982](https://www.humanssince1982.com/) created **ClockClock** and **A million Times**. Shizhen is an independent software interpretation, unaffiliated with the studio. Its motion estimates come from visible hand positions in published footage. Both README animations use the AMT72 model’s hand positions, with each transition set to 24 seconds.
+[Humans since 1982](https://www.humanssince1982.com/) created **ClockClock** and **A million Times**. Shizhen is an independent software interpretation, unaffiliated with the studio. Its motion estimates come from visible hand positions in published footage. The README animation uses the AMT72 model’s hand positions, with each transition set to 24 seconds.
 
 **ClockClock** 和 **A million Times** 的原作为 Humans since 1982 的作品。时阵是独立开发的非官方软件，依据公开影像中的针位推算动作。README 动画取自时阵 AMT72 模型的指针轨迹，每次换时用 24 秒。
 

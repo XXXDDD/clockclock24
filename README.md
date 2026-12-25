@@ -11,16 +11,12 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<a name="clock-white"></a>
-
-<a href="https://xxxddd.github.io/clockclock24/">
+<a href="https://xxxddd.github.io/clockclock24/?edition=amt72-white">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock.jpg">
     <img src="docs/media/clock-white.svg" width="100%" alt="Open the live clock. Black hands ripple across 72 white dials as 09:40 turns into 09:41.">
   </picture>
 </a>
-
-<p align="center"><strong>White</strong> &nbsp; · &nbsp; <a href="#clock-black">Black →</a></p>
 
 <a href="docs/models.md"><img src="docs/media/gallery.jpg" width="100%" alt="Browse the collection. A million Times 61c Zephyr, 144 Black and 72v Tidal all show 09:41."></a>
 
@@ -40,17 +36,6 @@ All 30 designs work offline on each platform.
 The board fills the screen by default. On Windows, enable custom colors and change the board color. Turn off the borderless board to reveal the canvas background. Both modes let you adjust dial size, position and margins.
 
 </details>
-
-<a name="clock-black"></a>
-
-<a href="https://xxxddd.github.io/clockclock24/">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock-black.jpg">
-    <img src="docs/media/clock-black.svg" width="100%" alt="Open the live clock. White hands ripple across 72 black dials as 09:40 turns into 09:41.">
-  </picture>
-</a>
-
-<p align="center"><a href="#clock-white">← White</a> &nbsp; · &nbsp; <strong>Black</strong></p>
 
 ## From hands to digits
 
