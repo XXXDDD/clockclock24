@@ -1,0 +1,32 @@
+name: Bug report · 问题反馈
+description: Report a problem with a clock, wallpaper or download. 反馈时钟、壁纸或下载问题。
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform · 平台
+      options:
+        - Web · 网页
+        - Lively Wallpaper
+        - Wallpaper Engine
+        - Android
+        - Other · 其他
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Clock and version · 时钟款式与版本
+      placeholder: "AMT 144 Black · v3.4.1 · Lively 2.2.1 · Windows 11"
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened? · 遇到了什么问题？
+      description: Include the steps you took and what you expected. 请写明复现步骤和预期效果。
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Screenshot or recording · 截图或录屏
+      description: For layout issues, include your screen resolution. 布局问题请附上屏幕分辨率。

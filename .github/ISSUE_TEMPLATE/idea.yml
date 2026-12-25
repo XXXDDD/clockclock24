@@ -1,0 +1,10 @@
+name: Idea · 建议
+description: Suggest an improvement or a new way to use Shizhen. 分享改进建议或新用法。
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do? · 想用时阵做什么？
+      description: An example or sketch is welcome. 可以附上使用场景或草图。
+    validations:
+      required: true

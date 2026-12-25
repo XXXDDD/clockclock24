@@ -4,6 +4,7 @@
 *.jar -text
 *.jpg -text
 *.jpeg -text
+*.gif -text
 *.png -text
 *.webp -text
 

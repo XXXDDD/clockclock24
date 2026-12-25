@@ -1,11 +1,48 @@
-# 时阵
+<h1 align="center">Shizhen &nbsp;时阵</h1>
 
-由多只模拟时钟组成的动态时钟，提供 30 款预设。可作为 Lively Wallpaper 或 Wallpaper Engine 桌面壁纸使用。
+<p align="center">
+  The hands of many clocks turn together to form the next minute.
+</p>
 
-[发布速记与新版 rundown](docs/rundown.md)
+<p align="center">
+  <a href="https://xxxddd.github.io/clockclock24/"><strong>Live demo</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/XXXDDD/clockclock24/releases/latest">Download</a> &nbsp; · &nbsp;
+  <a href="docs/models.md">30 designs</a> &nbsp; · &nbsp;
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-- **Lively Wallpaper**：[下载壁纸包](https://github.com/XXXDDD/clockclock24/releases/latest/download/TIMEFORM-Lively.zip)。将 ZIP 拖入 Lively，导入后在壁纸的「自定义」中切换款式和调整设置。
-- **Wallpaper Engine（试用版）**：[下载壁纸包](https://github.com/XXXDDD/clockclock24/releases/latest/download/TIMEFORM-WallpaperEngine.zip)。解压到 Wallpaper Engine 安装目录下的 `projects/myprojects/TIMEFORM` 文件夹，在壁纸编辑器中打开该项目并应用。
-- **Android**：安装 [时阵安卓安装包](https://github.com/XXXDDD/clockclock24/releases/latest/download/Shizhen-Android.apk)，用图标选择款式、调整配色并应用为动态壁纸。支持 Android 8.0 及以上，30 款时钟离线运行。[安装与构建说明](android/README.zh-CN.md)。
+<a href="https://xxxddd.github.io/clockclock24/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock.jpg">
+    <img src="docs/media/clock.gif" width="100%" alt="Open the live clock. The 48 hands of ClockClock 24 White sweep from 12:34 into a wave and settle at 12:35.">
+  </picture>
+</a>
 
-三个壁纸版本默认使用铺满屏幕的板面，表盘按屏幕比例自动等比放大；桌面版仍可调整表盘缩放、留白和位置，也可关闭「板面铺满屏幕」恢复原板面。铺满模式下「画布背景」被覆盖，换色请开启自定义配色并调整「背景板」。网页版演示保持原有展示方式。
+<a href="docs/models.md"><img src="docs/media/gallery.jpg" width="100%" alt="Browse the collection. A million Times 61c Zephyr, 144 Black and 72v Tidal all show 09:41."></a>
+
+## Live wallpapers
+
+All 30 designs work offline on each platform.
+
+| Platform | Download | Install |
+| --- | --- | --- |
+| Lively Wallpaper | [ZIP](https://github.com/XXXDDD/clockclock24/releases/latest/download/TIMEFORM-Lively.zip) | Drop the ZIP into Lively. Right-click the wallpaper and choose **Customize**. |
+| Wallpaper Engine · Beta | [ZIP](https://github.com/XXXDDD/clockclock24/releases/latest/download/TIMEFORM-WallpaperEngine.zip) | Extract to `projects/myprojects/TIMEFORM/` in Wallpaper Engine’s folder. Open `index.html` in the editor. |
+| Android 8.0+ | [APK](https://github.com/XXXDDD/clockclock24/releases/latest/download/Shizhen-Android.apk) | Pick a design and colors. Tap the phone icon at bottom right, then confirm in the system preview. |
+
+<details>
+<summary>Adjust colors and margins</summary>
+
+The board fills the screen by default. On Windows, enable custom colors and change the board color. Turn off the borderless board to reveal the canvas background. Both modes let you adjust dial size, position and margins.
+
+</details>
+
+## From hands to digits
+
+[How it works](docs/how-it-works.md) · [Embed on a web page](docs/embedding.md) · [Run locally](.github/CONTRIBUTING.md) · [Changelog](docs/CHANGELOG.md)
+
+An independent project by [XXXDDD](https://github.com/XXXDDD), inspired by ClockClock and A million Times by [Humans since 1982](https://www.humanssince1982.com/).
+
+[MIT license for original code](LICENSE) · [Design and asset credits](docs/credits.md) · [Cite Shizhen](CITATION.cff)
+
+[![Tests](https://github.com/XXXDDD/clockclock24/actions/workflows/wallpaper.yml/badge.svg?branch=main)](https://github.com/XXXDDD/clockclock24/actions/workflows/wallpaper.yml)

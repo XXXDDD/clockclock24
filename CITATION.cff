@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please use this citation when referencing Shizhen. Thank you!"
+type: software
+title: "Shizhen (时阵)"
+authors:
+  - name: "XXXDDD"
+    website: "https://github.com/XXXDDD"
+repository-code: "https://github.com/XXXDDD/clockclock24"
+url: "https://xxxddd.github.io/clockclock24/"
+license: MIT
+abstract: "Analog clock hands form digits on a shared Canvas renderer for the web, Windows live wallpapers and Android."
+keywords:
+  - kinetic clock
+  - clockclock24
+  - live wallpaper
+  - canvas
+  - android

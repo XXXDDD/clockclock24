@@ -1,5 +1,7 @@
 # 30 editions · 30 款时阵
 
+![30 Shizhen clocks rendered at 12:34 · 30 款时阵同时显示 12:34](media/editions.jpg)
+
 Use the ID as `edition` in [an embedded clock](embedding.md). Select a model for its code or a preset for its design notes.
 
 [嵌入网页](embedding.md)时把 ID 填入 `edition`。点击型号查看代码，点击预设查看设计依据。

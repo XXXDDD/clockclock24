@@ -15,4 +15,5 @@ jobs:
       # npm test restores local mirrors and offline Android assets without signing keys or an SDK.
       - run: npm test
       - run: npm run check:all
+      - run: npm run check:docs
       - run: git diff --exit-code
