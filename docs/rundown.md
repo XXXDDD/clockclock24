@@ -1,5 +1,7 @@
 # 发布速记
 
+- 日常开发只需 Node.js 18 或更高版本。`npm run dev` 会补齐本地预览文件，`npm test` 和 `npm run check:all` 还会生成缺失的 Android 离线资源，无需 Android SDK 或签名。它们会保留已有文件，修改源码后请运行 `npm run build:all` 再验证。
+- `dist/` 只提交发布清单 `release.json` 和说明 `release-notes.md`。其余本地副本和根目录的 `TIMEFORM-Lively.zip` 由脚本生成。请保留根目录的网页、旧版中文文件名的 ZIP、`downloads/` 和各平台的公开入口，以兼容已有链接。
 - 版本只改 `package.json.version`，并在本文件补一节同名版本记录。
 - 本机需 Node 18+、JDK 21、Android SDK 36；Gradle 使用仓库内 wrapper。Android 发布必须沿用已有签名密钥（本机 `~/.codex/signing/timeform/` 或 `TIMEFORM_KEYSTORE` 等环境变量），禁止将密钥和密码提交到仓库。
 - 执行 `npm run release:prepare`：统一生成品牌矢量图标、演示页、调试页、两种桌面壁纸 ZIP 和签名 Android APK，运行测试、Android lint 与一致性检查，输出含三个文件 SHA-256 的 `dist/release.json` 和 `dist/release-notes.md`。APK 版本与 `package.json.version` 同步。

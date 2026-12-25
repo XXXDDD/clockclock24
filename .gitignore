@@ -4,6 +4,13 @@ clockclock24.original.html
 *.tar
 /github-publish/
 
+# Local mirrors of the published site and release downloads
+/dist/*
+!/dist/release.json
+!/dist/release-notes.md
+/TIMEFORM-Lively.zip
+/downloads/TIMEFORM-Android.apk
+
 # Local Android build output and signing material
 android/.gradle/
 android/.kotlin/

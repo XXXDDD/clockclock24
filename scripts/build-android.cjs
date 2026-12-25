@@ -7,7 +7,8 @@ const { spawnSync } = require('node:child_process');
 const Sources = require('./source-graph.cjs');
 const Spec = require('../src/core/presentation-config.js');
 const root = path.resolve(__dirname, '..');
-require('./build-brand.cjs');
+const ifMissing = process.argv.includes('--if-missing') && !process.argv.includes('--check') && !process.argv.includes('--apk');
+if (!ifMissing) require('./build-brand.cjs');
 const project = path.join(root, 'android');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const files = {
@@ -30,6 +31,7 @@ const files = {
 const check = process.argv.includes('--check');
 for (const [file, content] of Object.entries(files)) {
   const target = path.join(project, 'app/src/main/assets', file);
+  if (ifMissing && fs.existsSync(target)) continue;
   if (check) {
     if (!fs.existsSync(target) || !fs.readFileSync(target).equals(Buffer.from(content))) throw new Error('Android assets are stale: ' + file);
   } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, content); }

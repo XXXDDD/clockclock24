@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Offline Android assets are reproducible without signing keys or an SDK.
-      - run: npm run build:android
+      # npm test restores local mirrors and offline Android assets without signing keys or an SDK.
       - run: npm test
       - run: npm run check:all
+      - run: git diff --exit-code
