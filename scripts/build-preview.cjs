@@ -66,22 +66,28 @@ const hands = geometry.points.map((point, i) => {
   return `<g transform="${positions[i]}">\n${short}\n${long}\n</g>`;
 });
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title">
+function palette(theme) {
+  const dark = theme === 'dark';
+  const settings = dark ? night : day;
+  return `  #wall { fill: url(#${theme}Wall) }
+  #board { fill: url(#${theme}Board) }
+  #long { fill: ${settings.long} }
+  #short { fill: ${settings.short} }
+  .${dark ? 'light' : 'dark'} { display: none }`;
+}
+
+// Keep the original adaptive preview available for existing embeds.
+const adaptive = `${palette('light')}
+  @media (prefers-color-scheme: dark) {
+${palette('dark').replace(/^/gm, '  ')}
+    .dark { display: inline }
+  }`;
+
+function render(colors) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title">
 <title id="title">Shizhen · 72 clocks form 09:40, ripple outward and settle at 09:41</title>
 <style>
-  #wall { fill: url(#lightWall) }
-  #board { fill: url(#lightBoard) }
-  #long { fill: ${day.long} }
-  #short { fill: ${day.short} }
-  .dark { display: none }
-  @media (prefers-color-scheme: dark) {
-    #wall { fill: url(#darkWall) }
-    #board { fill: url(#darkBoard) }
-    #long { fill: ${night.long} }
-    #short { fill: ${night.short} }
-    .light { display: none }
-    .dark { display: inline }
-  }
+${colors}
   @media (prefers-reduced-motion: reduce) {
     .motor { transform: none !important }
   }
@@ -140,14 +146,19 @@ ${hands.join('\n')}
 </g>
 </svg>
 `;
-const target = path.resolve(__dirname, '../docs/media/clock.svg');
-if (process.argv.includes('--check')) {
-  if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
-    throw new Error('Preview needs updating. Run node scripts/build-preview.cjs');
+}
+
+for (const [name, colors] of [['clock.svg', adaptive], ['clock-white.svg', palette('light')], ['clock-black.svg', palette('dark')]]) {
+  const target = path.resolve(__dirname, '../docs/media', name);
+  const svg = render(colors);
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== svg) {
+      throw new Error(name + ' needs updating. Run npm run build:preview');
+    }
+    console.log(name + ' matches AMT72.');
+  } else {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, svg);
+    console.log(`Built docs/media/${name} (${Buffer.byteLength(svg)} bytes).`);
   }
-  console.log('README preview matches AMT72.');
-} else {
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, svg);
-  console.log(`Built docs/media/clock.svg (${Buffer.byteLength(svg)} bytes).`);
 }

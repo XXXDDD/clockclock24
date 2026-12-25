@@ -9,7 +9,7 @@
 *.webp -text
 
 # Keep generated previews and distributions out of language statistics.
-/docs/media/clock.svg linguist-generated=true
+/docs/media/clock*.svg linguist-generated=true
 /dist/** linguist-generated=true
 /dist/wallpaper/src/** -linguist-generated
 /runtime/** linguist-generated=true
