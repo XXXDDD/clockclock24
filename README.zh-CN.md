@@ -14,7 +14,7 @@
 <a href="https://xxxddd.github.io/clockclock24/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock.jpg">
-    <img src="docs/media/clock.gif" width="100%" alt="打开在线时钟。白色 ClockClock 24 的 48 根指针从 12:34 排成波浪，再拼出 12:35。">
+    <img src="docs/media/clock.svg" width="100%" alt="打开在线时钟。72 个表盘的指针从中心向外漾开，把 09:40 拼成 09:41。">
   </picture>
 </a>
 

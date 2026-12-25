@@ -14,7 +14,7 @@
 <a href="https://xxxddd.github.io/clockclock24/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/clock.jpg">
-    <img src="docs/media/clock.gif" width="100%" alt="Open the live clock. The 48 hands of ClockClock 24 White sweep from 12:34 into a wave and settle at 12:35.">
+    <img src="docs/media/clock.svg" width="100%" alt="Open the live clock. The hands of 72 clocks ripple out from the center as 09:40 turns into 09:41.">
   </picture>
 </a>
 
