@@ -1,10 +1,10 @@
-# 时阵核心架构
+# Shizhen · 时阵核心架构
 
 ## 跨平台公共入口
 
-当前结构和接入示例见 [跨平台架构与接入](docs/platform-architecture.md)。`src/catalog/` 拥有原作预设与参考动作，`src/core/` 拥有宿主无关的配置解析与播放会话，`src/runtime/` 拥有共享 Canvas 渲染及可替换的浏览器环境。网页调试台、网站嵌入、Lively 和 Wallpaper Engine 通过这些公共层复用同一型号实现。平台只拥有界面、存储、事件转换和打包。
+当前结构和接入示例见 [跨平台架构与接入](docs/platform-architecture.md)。`src/catalog/` 拥有原作预设与参考动作，`src/core/` 拥有宿主无关的配置解析与播放会话，`src/runtime/` 拥有共享 Canvas 渲染及可替换的浏览器环境。网页调试台、网站嵌入、Lively、Wallpaper Engine 和 Android 通过这些公共层复用同一型号实现。平台只拥有界面、存储、事件转换和打包。
 
-未来展示／下载网站可直接加载 `dist/runtime/timeform.js`，读取 `catalog.json` 并挂载独立预览；本轮只提供嵌入入口和目录，不建设或发布网站。Wallpaper Engine 已提供属性／暂停适配器和本地测试包，原生宿主验收仍待完成。旧五型号 Lively 保持既有配置契约，经典全集使用公共播放会话。
+[在线展厅](https://xxxddd.github.io/clockclock24/)由 `showcase/` 构建，加载 `runtime/timeform.js`。其他网站可按[嵌入示例](docs/embedding.md)挂载独立预览。Lively 全集、Wallpaper Engine 和 [Android](android/README.zh-CN.md) 共用播放会话。两款桌面宿主的[原生验收记录](docs/native-validation.md)列出了验证范围。旧五型号 Lively 保留原有配置契约。
 
 ## 架构方向
 
@@ -105,11 +105,11 @@
 
 ## 构建与适配
 
-30 款全集 Lively 本地测试版使用 `src/core/presentation-config.js` 组合三类 `Classic.catalog`，直接复用公共目录每款的 `Settings`、`create`、`Drawing` 与 `geometry`。`src/lively/classic-config.js` 保留原生属性格式与旧配置迁移；`classic-controller.js` 将宿主属性与暂停事件转换为公共 Session 输入，由 Session 连接共享 Renderer；`classic-app.js` 提供纯壁纸及离线配置页。原有五型号平台契约继续独立保留。
+Lively 30 款全集使用 `src/core/presentation-config.js` 组合三类 `Classic.catalog`，直接复用公共目录每款的 `Settings`、`create`、`Drawing` 与 `geometry`。`src/lively/classic-config.js` 保留原生属性格式与旧配置迁移；`classic-controller.js` 将宿主属性与暂停事件转换为公共 Session 输入，由 Session 连接共享 Renderer；`classic-app.js` 提供纯壁纸及离线配置页。原有五型号平台契约继续独立保留。
 
 Lively 原生菜单与离线配置页均使用一个包含全部 30 款的统一下拉框，`edition` 是规范选择 ID。已撤回分级选择；网页版调试台原有分类导航保持自身实现。配置格式 v6 继续兼容 v4、v5，以其中保存的 `edition` 恢复选择，忽略旧分组字段。
 
-附加动作按适用型号标注，离线配置页只展示当前型号适用动作。配色、时长和几何通过显式覆盖开关控制；关闭时解析为当前预设自身默认值，避免宿主初始化的通用数值覆盖各款校准结果。宿主设置保存在 Lively，浏览器配置页的保存独立；定制后重新导出 ZIP 再导入。旧指针等长默认值会迁移，新配置携带 `handGeometryVersion: 1`。`scripts/build-lively-classic.cjs` 生成独立全集包；`--publish` 同步到已有的 `wallpaper/`、`dist/wallpaper/` 和 `downloads/` 入口，发布副本的默认构建和校验包含这些输出。
+附加动作按适用型号标注，离线配置页只展示当前型号适用动作。配色、时长和几何通过显式覆盖开关控制；关闭时解析为当前预设自身默认值，避免宿主初始化的通用数值覆盖各款校准结果。宿主设置保存在 Lively，浏览器配置页的保存独立；定制后重新导出 ZIP 再导入。旧指针等长默认值会迁移，新配置携带 `handGeometryVersion: 1`。`scripts/build-lively-classic.cjs` 生成独立全集包；`--publish` 同步到已有的 `wallpaper/`、`dist/wallpaper/` 和 `downloads/` 入口，发布准备阶段用 `--publish --check` 校验这些输出。
 
 源代码在 `src/` 中维护，根目录及 `dist/` 的网页通过构建生成，不分别手工维护时钟逻辑。
 

@@ -1,6 +1,6 @@
-# TIMEFORM 跨平台架构与接入
+# Shizhen · 时阵跨平台架构与接入
 
-目标：维护一套型号、原作预设和 Canvas 运行时。调试台、展示／下载网站、Lively Wallpaper、Wallpaper Engine 只拥有各自的界面、存储、事件协议和包格式。
+网页调试台、在线展厅、Lively Wallpaper、Wallpaper Engine 与 Android 共用型号、预设和 Canvas 运行时。各平台分别处理界面、存储、事件和打包。为兼容已有项目，JavaScript 命名空间保留 `Timeform`，桌面安装包保留 `TIMEFORM` 文件名前缀。
 
 ## 依赖方向
 
@@ -11,6 +11,7 @@ flowchart TD
   Site[网站嵌入 Preview] --> Session[Session 播放会话]
   Lively[Lively 适配器] --> Session
   WE[Wallpaper Engine 适配器] --> Session
+  Android[Android WebView] --> Session
   Session --> Presentation[PresentationConfig 配置解析]
   Session --> Renderer
   Presentation --> Catalog
@@ -31,6 +32,7 @@ flowchart TD
 | `src/rendering/` | 外观效果登记与绘制适配器。消费型号的几何、材质描述和采样针位，不拥有时间与动画。 |
 | `src/web/` | 分类导航、参数控件、参考视频、URL、本地保存及调试工具。 |
 | `src/lively/` | Lively 元数据、属性类型和下标转换、暂停事件、配置页及 ZIP。 |
+| `src/hosts/android/` | Android WebView 中的款式、配色、帧率和可见性适配。原生壁纸服务见 [Android 说明](../android/README.zh-CN.md)。 |
 | `src/hosts/browser-preview.js` | 网站可重复挂载的预览入口，不自动读写存储。 |
 | `src/hosts/wallpaper-engine/` | 原生属性批次、颜色转换、暂停事件、项目描述及纯壁纸入口。 |
 | `scripts/source-graph.cjs` | 各分类及完整运行时的源码清单；构建器消费同一清单。 |
@@ -105,7 +107,7 @@ Lively 的 `livelyPropertyListener(name, value)` 解码单条属性；`livelyWal
 
 Wallpaper Engine 的 `wallpaperPropertyListener.applyUserProperties` 只处理收到的字段，一次提交一批有效设置；combo 使用稳定 ID，color 的三个 0–1 分量转成 HEX。`setPaused(boolean)` 映射独立挂起原因。接口依据 [User Properties](https://docs.wallpaperengine.io/en/web/customization/properties.html) 和 [Property Listener](https://docs.wallpaperengine.io/en/web/api/propertylistener.html)。
 
-`dist/wallpaper-engine/` 包含离线 `index.html`、生成的 `project.json`、配置和预览图；`dist/TIMEFORM-WallpaperEngine.zip` 是同内容测试归档。2026-10-19 已在 Lively 2.2.1.0 与 Wallpaper Engine 2.8.42 的原生菜单实际调整全部 33 个公开配置项，并以 AMT144、ClockClock 9、AMT72v Black 覆盖三种版式；实际渲染、自动演示、暂停与恢复的像素核对见[原生验收记录](native-validation.md)。这不等于逐一完成 30 款 × 33 项的原生全组合验收。WE 的弹出预览保留打开时的配置，属性批次调整后需重新打开预览对照。当前没有实现其 `applyGeneralProperties` FPS 限制，也未发布 Workshop。
+`dist/wallpaper-engine/` 包含离线 `index.html`、生成的 `project.json`、配置和预览图；`dist/TIMEFORM-WallpaperEngine.zip` 是对应的壁纸包。2026-10-19 已在 Lively 2.2.1.0 与 Wallpaper Engine 2.8.42 的原生菜单实际调整全部 33 个公开配置项，并以 AMT144、ClockClock 9、AMT72v Black 覆盖三种版式；实际渲染、自动演示、暂停与恢复的像素核对见[原生验收记录](native-validation.md)。这不等于逐一完成 30 款 × 33 项的原生全组合验收。WE 的弹出预览保留打开时的配置，属性批次调整后需重新打开预览对照。当前没有实现其 `applyGeneralProperties` FPS 限制，也未发布 Workshop。
 
 ## 构建与验证
 
@@ -115,7 +117,7 @@ npm test
 npm run check:all
 ```
 
-`build` 构建演示页与分类调试台；`build:lively` 保留五型号包；`build:lively:complete` 构建全集；`build:runtime` 构建独立库、目录与 Wallpaper Engine 测试包。`--check` 逐字节核对生成文件，不覆盖源码，不执行发布。
+`build` 构建演示页与分类调试台；`build:lively` 保留五型号包；`build:lively:complete` 构建全集；`build:runtime` 构建独立库、目录与 Wallpaper Engine 壁纸包。`build:android` 生成 Android 离线资源。`--check` 逐字节核对生成文件，不覆盖源码，不执行发布。
 
 正式发布统一执行 `npm run release:prepare`，复用上述构建与测试入口，同时刷新公开下载产物，校验通过后生成版本、文件摘要与发布说明。版本只从 `package.json` 读取，说明只从[发布速记](rundown.md)对应小节提取；演示页下载链接固定使用 GitHub Latest，资源缓存标识由内容生成。更新型号代码后只需重新构建部署，不手工修改演示页面或维护第二套表盘代码。此命令仅准备文件，不上传或改动 GitHub Release。
 
