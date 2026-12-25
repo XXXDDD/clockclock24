@@ -54,6 +54,28 @@
     const minute = (date.getHours() * 60 + date.getMinutes() + 1439) % 1440;
     return String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
   }
+  function editionLinks(spec, browser) {
+    const key = 'timeform.gallery.edition';
+    function updateLink(id) {
+      const url = new URL(browser.location.href);
+      const current = url.searchParams.getAll('edition');
+      if (current.length === 1 && current[0] === id) return;
+      url.searchParams.set('edition', id);
+      try { browser.history.replaceState(browser.history.state, '', url.href); } catch {}
+    }
+    // Opening a shared link is temporary. Only an explicit choice changes the saved edition.
+    let initial = spec.get(new URL(browser.location.href).searchParams.get('edition'));
+    if (!initial) {
+      try { initial = spec.get(browser.localStorage.getItem(key)); } catch {}
+    }
+    initial ||= spec.get('amt72-white');
+    updateLink(initial.id);
+    function select(model) {
+      try { browser.localStorage.setItem(key, model.id); } catch {}
+      updateLink(model.id);
+    }
+    return { initial, select };
+  }
   function fullscreenGeometry(geometry, width, height) {
     const scale = geometry.width / geometry.boardWidth;
     const boardWidth = width / scale, boardHeight = height / scale;
@@ -79,5 +101,5 @@
     preview.command('settle');
     preview.updateConfig({ source: 'live' });
   }
-  return { physicalSize, displaySize, icon, previousMinute, fullscreenGeometry, config, beginLive };
+  return { physicalSize, displaySize, icon, previousMinute, editionLinks, fullscreenGeometry, config, beginLive };
 });

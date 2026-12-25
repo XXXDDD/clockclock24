@@ -51,9 +51,11 @@
   const preferred = group => group.editions.find(model => model.edition === 'White') || group.editions[0];
   const memory = new Map(allGroups.map(group => [group.id, preferred(group).id]));
   const categoryMemory = new Map(categories.map(category => [category, allGroups.find(group => group.category === category).id]));
-  let group = allGroups.find(item => item.id === 'amt72');
+  const links = presentation.editionLinks(spec, window);
+  let edition = links.initial;
+  let group = allGroups.find(item => item.id === edition.group);
   let category = group.category;
-  let edition = preferred(group);
+  memory.set(group.id, edition.id);
   let preview;
   let transition;
   let paused = false;
@@ -177,6 +179,7 @@
   function selectEdition(model) {
     edition = model;
     memory.set(group.id, model.id);
+    links.select(model);
     show(model);
   }
   function selectGroup(next) {
