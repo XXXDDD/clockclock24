@@ -66,9 +66,46 @@
   const dialog = $('#collection');
   const fullscreenButton = $('#fullscreen-toggle');
   let artworkFullscreen = false;
+  let pageActive = true;
+  let screenLock = null;
+  let pendingLock = null;
+  function wantsScreenLock() {
+    return pageActive && document.visibilityState === 'visible' && document.fullscreenElement === artboard;
+  }
+  async function releaseScreenLock(lock) {
+    if (!lock || lock.released) return;
+    try { await lock.release(); } catch { /* The browser can revoke it independently. */ }
+  }
+  async function syncScreenLock() {
+    if (!wantsScreenLock()) {
+      pendingLock = null;
+      const lock = screenLock;
+      screenLock = null;
+      return releaseScreenLock(lock);
+    }
+    if (pendingLock || (screenLock && !screenLock.released)) return;
+    // An earlier fullscreen session's request may finish after a new one starts.
+    const request = {};
+    pendingLock = request;
+    try {
+      if (!navigator.wakeLock) return;
+      const lock = await navigator.wakeLock.request('screen');
+      if (request !== pendingLock || !wantsScreenLock()) return releaseScreenLock(lock);
+      if (lock.released) return;
+      screenLock = lock;
+      lock.addEventListener('release', () => {
+        if (screenLock === lock) screenLock = null;
+      }, { once: true });
+    } catch {
+      // Permissions and power saving can deny a request. Never retry in a loop.
+    } finally {
+      if (request === pendingLock) pendingLock = null;
+    }
+  }
   function syncFullscreen() {
     const wasActive = artworkFullscreen;
     artworkFullscreen = document.fullscreenElement === artboard;
+    syncScreenLock();
     document.body.classList.toggle('clock-fullscreen', artworkFullscreen);
     fullscreenButton.setAttribute('aria-label', artworkFullscreen ? '退出表盘全屏预览' : '表盘全屏预览');
     fullscreenButton.setAttribute('aria-pressed', String(artworkFullscreen));
@@ -93,6 +130,7 @@
     if (document.fullscreenElement === artboard) document.exitFullscreen().catch(syncFullscreen);
   });
   document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('visibilitychange', syncScreenLock);
   syncFullscreen();
 
   function viewport(element) {
@@ -256,6 +294,23 @@
   });
   observer.observe(stage);
   observer.observe(artboard);
-  window.addEventListener('pagehide', () => { clearTimeout(transition); observer.disconnect(); preview?.dispose(); thumbnails.forEach(item => item.dispose()); });
+  window.addEventListener('pagehide', event => {
+    pageActive = false;
+    syncScreenLock();
+    if (event.persisted) {
+      preview?.setSuspended('bfcache', true);
+      return;
+    }
+    clearTimeout(transition);
+    observer.disconnect();
+    preview?.dispose();
+    thumbnails.forEach(item => item.dispose());
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    pageActive = true;
+    preview?.setSuspended('bfcache', false);
+    syncFullscreen();
+  });
   show(edition, true);
 })();
