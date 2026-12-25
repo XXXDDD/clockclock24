@@ -28,6 +28,8 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765/). Run `npm run build` after web cha
 | Gallery and workbench · 展厅与调试台 | [Showcase](../showcase/) · [Workbench](../src/web/) |
 | Live wallpapers · 动态壁纸 | [Lively](../src/lively/) · [Wallpaper Engine](../src/hosts/wallpaper-engine/) · [Android](../android/README.zh-CN.md) |
 | Builds and checks · 构建与验证 | [Scripts](../scripts/) · [Tests](../tests/) · [Architecture](../docs/platform-architecture.md) |
+| README animation · 首页动图 | [Preview generator](../scripts/build-preview.cjs) · [SVG](../docs/media/clock.svg) |
+| Published files · 发布文件 | [Web and wallpaper builds](../dist/) · [Downloads](../downloads/) · [Legacy ZIPs](../downloads/legacy/) |
 
 ## Before a pull request · 提交前
 

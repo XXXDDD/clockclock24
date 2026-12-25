@@ -74,18 +74,15 @@ test('time input supports live timezone and manual midnight', () => {
 });
 
 test('working browser entries are offline pages generated from their sources', () => {
-  const root = path.resolve(__dirname, '..');
-  assert.equal(fs.readFileSync(path.join(root, 'clockclock24.html'), 'utf8'), fs.readFileSync(path.join(root, 'dist/clockclock24.html'), 'utf8'));
-  for (const kind of ['circular']) {
-    const html = fs.readFileSync(path.join(root, 'dist', kind + '.html'), 'utf8');
-    assert.match(html, /<canvas/); assert.doesNotMatch(html, /型号暂未接入|<script[^>]+src=/);
-    assert.match(html, /ClockClock9Drawing/); assert.match(html, /AMT61c/);
-    assert.equal(html, fs.readFileSync(path.join(root, kind + '.html'), 'utf8'));
+  const entries = { landscape: 'clockclock24', circular: 'circular', portrait: 'portrait' };
+  for (const [kind, name] of Object.entries(entries)) {
+    const html = fs.readFileSync(path.join(__dirname, '../dist', name + '.html'), 'utf8');
+    assert.match(html, /<canvas/);
+    assert.doesNotMatch(html, /型号暂未接入|<script[^>]+src=/);
     assert.match(html, new RegExp('data-category="' + kind + '"'));
+    if (kind === 'circular') {
+      assert.match(html, /ClockClock9Drawing/);
+      assert.match(html, /AMT61c/);
+    }
   }
-  const portrait = fs.readFileSync(path.join(root, 'dist/portrait.html'), 'utf8');
-  assert.equal(portrait, fs.readFileSync(path.join(root, 'portrait.html'), 'utf8'));
-  assert.match(portrait, /data-category="portrait"/);
-  assert.match(portrait, /<canvas/);
-  assert.doesNotMatch(portrait, /型号暂未接入|<script[^>]+src=/);
 });

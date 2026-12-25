@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const Spec = require('../wallpaper/src/config.js');
-const Zip = require('../wallpaper/src/zip.js');
+const Spec = require('../dist/wallpaper/src/config.js');
+const Zip = require('../dist/wallpaper/src/zip.js');
 
 test('Lively numeric dropdowns and booleans decode without resetting unrelated settings', () => {
   const colors = Spec.normalize({ board: '#123456', long: '#abcdef', duration: 7 });
@@ -64,7 +64,7 @@ function clockHarness(initial = {}) {
     requestAnimationFrame: fn => { const id = nextFrame++; frames.set(id, fn); return id; }, cancelAnimationFrame: id => frames.delete(id),
     setInterval: fn => { interval = fn; return 1; }, clearInterval() {}
   };
-  let source = fs.readFileSync(path.join(__dirname, '../wallpaper/src/renderer.js'), 'utf8');
+  let source = fs.readFileSync(path.join(__dirname, '../dist/wallpaper/src/renderer.js'), 'utf8');
   source = source.replace('return {update,resize,thumbnail,', 'return {testHands:hands,testState:state,update,resize,thumbnail,');
   vm.runInNewContext(source, sandbox);
   const engine = sandbox.TimeformRenderer.create(canvas(), { ...initial, timezone: 'Asia/Hong_Kong' }, () => ({ width:1920,height:1080 }));

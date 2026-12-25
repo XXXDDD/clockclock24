@@ -98,8 +98,8 @@ test('preset callbacks do not overwrite independently saved colors', () => {
 });
 
 test('generated offline wallpaper exposes native callbacks and embeds all shared models', () => {
-  const html = fs.readFileSync(require.resolve('../lively-wallpaper/index.html'), 'utf8');
-  const info = JSON.parse(fs.readFileSync(require.resolve('../lively-wallpaper/LivelyInfo.json'), 'utf8'));
+  const html = fs.readFileSync(require.resolve('../dist/lively-wallpaper/index.html'), 'utf8');
+  const info = JSON.parse(fs.readFileSync(require.resolve('../dist/lively-wallpaper/LivelyInfo.json'), 'utf8'));
   assert.equal(info.FileName, 'index.html'); assert.equal(info.Arguments, '--pause-event true');
   assert.match(html, /data-editor="0"/);
   assert.match(html, /root\.livelyPropertyListener = controller\.property/);
@@ -110,6 +110,6 @@ test('generated offline wallpaper exposes native callbacks and embeds all shared
   const context = vm.createContext({ Intl, TextEncoder, Uint8Array });
   vm.runInContext(beforeApp.slice(0, beforeApp.lastIndexOf('(function (root) {')), context);
   assert.deepEqual(Array.from(context.Timeform.Landscape.models, model => model.id), Landscape.models.map(model => model.id));
-  const properties = JSON.parse(fs.readFileSync(require.resolve('../lively-wallpaper/LivelyProperties.json'), 'utf8'));
+  const properties = JSON.parse(fs.readFileSync(require.resolve('../dist/lively-wallpaper/LivelyProperties.json'), 'utf8'));
   assert.deepEqual(properties, Spec.livelyProperties());
 });

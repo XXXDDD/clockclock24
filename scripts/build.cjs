@@ -22,12 +22,12 @@ for (const page of pages) {
     .replace('<!-- BUILD:CLASSIC -->', () => read('src/web/classic-panel.html'))
     .replace('<!-- BUILD:MODEL-OPTIONS -->', () => Catalog.renderPicker(page.category))
     .replace('/* BUILD:SCRIPTS */', () => scripts.replace(/<\/script/gi, '<\\/script'));
-  for (const directory of ['', 'dist']) for (const name of page.names) {
-    const target = path.join(root, directory, name);
+  for (const name of page.names) {
+    const target = path.join(root, 'dist', name);
     if (check) {
       if (!fs.existsSync(target) || read(path.relative(root, target)) !== html) throw new Error('生成页面需要更新：' + path.relative(root, target));
     } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, html); }
   }
 }
-for (const directory of ['', 'dist']) require('../showcase/build-site.cjs').build(path.join(root, directory), check);
+require('../showcase/build-site.cjs').build(path.join(root, 'dist'), check);
 console.log(check ? 'Generated showcase and workbenches match their sources.' : 'Built showcase homepage and landscape, portrait and circular workbenches.');

@@ -51,7 +51,7 @@ function archiveEntries(file) {
 }
 
 test('English-named release ZIPs include both languages and complete offline assets', () => {
-  const lively = archiveEntries('TIMEFORM-Lively.zip');
+  const lively = archiveEntries('dist/TIMEFORM-Lively.zip');
   for (const name of ['index.html', 'configure.html', 'LivelyProperties.json', 'LivelyProperties.loc.json', 'LivelyInfo.loc.json', 'README.en.txt', 'README.zh-CN.txt']) assert.ok(lively.has(name), name);
   assert.deepEqual(JSON.parse(lively.get('LivelyProperties.loc.json')), Spec.livelyLocalization());
   assert.match(lively.get('configure.html').toString(), /id="interfaceLanguage"/);

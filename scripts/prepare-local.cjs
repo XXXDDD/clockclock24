@@ -12,9 +12,8 @@ function mirror(source, target = 'dist/' + source) {
   fs.copyFileSync(path.join(root, source), file, fs.constants.COPYFILE_EXCL);
 }
 
-for (const file of ['index.html', 'gallery.css', 'gallery.js', 'presentation.js',
-  'clockclock24.html', 'circular.html', 'portrait.html', 'assets/brand/shizhen.svg']) mirror(file);
-for (const directory of ['assets', 'runtime', 'lively-complete', 'lively-wallpaper', 'wallpaper', 'wallpaper-engine']) {
+mirror('assets/brand/shizhen.svg');
+for (const directory of ['assets', 'runtime']) {
   for (const file of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
     if (file.isFile()) mirror(directory + '/' + file.name);
   }
@@ -22,4 +21,3 @@ for (const directory of ['assets', 'runtime', 'lively-complete', 'lively-wallpap
 for (const name of ['TIMEFORM-Lively.zip', 'TIMEFORM-WallpaperEngine.zip', 'Shizhen-Android.apk']) {
   mirror('downloads/' + name, 'dist/' + name);
 }
-mirror('downloads/TIMEFORM-Lively.zip', 'TIMEFORM-Lively.zip');

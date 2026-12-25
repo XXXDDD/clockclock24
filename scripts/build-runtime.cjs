@@ -38,7 +38,6 @@ const outputs = {
 for (const [file, content] of Object.entries(engineFiles)) outputs['dist/wallpaper-engine/' + file] = content;
 if (process.argv.includes('--publish')) {
   outputs['downloads/TIMEFORM-WallpaperEngine.zip'] = outputs['dist/TIMEFORM-WallpaperEngine.zip'];
-  for (const [file, content] of Object.entries(engineFiles)) outputs['wallpaper-engine/' + file] = content;
   for (const file of ['timeform.js', 'catalog.json', 'default-config.json']) outputs['runtime/' + file] = outputs['dist/runtime/' + file];
 }
 const check = process.argv.includes('--check');

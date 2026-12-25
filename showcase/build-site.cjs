@@ -19,10 +19,14 @@ function build(destination, check = false) {
   }
   outputs['index.html'] = Buffer.from(html);
   for (const [file, bytes] of Object.entries(outputs)) {
-    const target = path.join(destination, file);
-    if (check) {
-      if (!fs.existsSync(target) || !fs.readFileSync(target).equals(bytes)) throw new Error('Showcase output needs updating: ' + target);
-    } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, bytes); }
+    // Shared downloads are also served at their existing repository paths.
+    const shared = destination === path.join(project, 'dist') && /^(assets|runtime)\//.test(file);
+    for (const base of shared ? [destination, project] : [destination]) {
+      const target = path.join(base, file);
+      if (check) {
+        if (!fs.existsSync(target) || !fs.readFileSync(target).equals(bytes)) throw new Error('Showcase output needs updating: ' + target);
+      } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, bytes); }
+    }
   }
 }
 module.exports = { build };

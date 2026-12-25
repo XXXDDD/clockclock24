@@ -27,13 +27,12 @@ const files = {
   'README.zh-CN.txt': read('src/lively/classic-README.txt')
 };
 const outputs = {};
-for (const directory of ['lively-complete', 'dist/lively-complete']) for (const [name, bytes] of Object.entries(files)) outputs[path.join(directory, name)] = bytes;
-outputs['TIMEFORM-Lively.zip'] = Zip.create(files);
-outputs['dist/TIMEFORM-Lively.zip'] = outputs['TIMEFORM-Lively.zip'];
+for (const [name, bytes] of Object.entries(files)) outputs['dist/lively-complete/' + name] = bytes;
+outputs['dist/TIMEFORM-Lively.zip'] = Zip.create(files);
 if (process.argv.includes('--publish')) {
-  for (const directory of ['wallpaper', 'dist/wallpaper']) for (const [name, bytes] of Object.entries(files)) outputs[path.join(directory, name)] = bytes;
-  for (const directory of ['wallpaper', 'dist/wallpaper']) outputs[path.join(directory, 'README.md')] = files['README.txt'];
-  outputs['downloads/TIMEFORM-Lively.zip'] = outputs['TIMEFORM-Lively.zip'];
+  for (const [name, bytes] of Object.entries(files)) outputs['dist/wallpaper/' + name] = bytes;
+  outputs['dist/wallpaper/README.md'] = files['README.txt'];
+  outputs['downloads/TIMEFORM-Lively.zip'] = outputs['dist/TIMEFORM-Lively.zip'];
   outputs['downloads/TIMEFORM-wallpaper.html'] = files['index.html'];
 }
 const check = process.argv.includes('--check');

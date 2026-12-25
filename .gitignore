@@ -4,11 +4,12 @@ clockclock24.original.html
 *.tar
 /github-publish/
 
-# Local mirrors of the published site and release downloads
-/dist/*
-!/dist/release.json
-!/dist/release-notes.md
-/TIMEFORM-Lively.zip
+# Local copies of shared assets and downloadable packages
+/dist/assets/
+/dist/runtime/
+/dist/*.zip
+/dist/*.apk
+/_site/
 /downloads/TIMEFORM-Android.apk
 
 # Local Android build output and signing material

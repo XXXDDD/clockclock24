@@ -148,7 +148,7 @@ test('all 24 presets share three reference choices, preserve interrupted poses a
 
 test('generated workbenches put model selection, time, playback, customization and configuration in order', () => {
   for (const page of ['clockclock24.html', 'circular.html', 'portrait.html']) {
-    const html = fs.readFileSync(require.resolve('../' + page), 'utf8');
+    const html = fs.readFileSync(require.resolve('../dist/' + page), 'utf8');
     assert.match(html, /id="modelOptions"/);
     for (const id of ['modelEdition', 'classicEdition', 'classicColors', 'classicMotion', 'modelReference', 'motionReference']) {
       assert.equal((html.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1);
@@ -209,7 +209,7 @@ test('product progress and generated model lists stay in sync with the complete 
   const recorded = product.split('<!-- BEGIN:CLASSIC-CATALOG -->')[1]?.split('<!-- END:CLASSIC-CATALOG -->')[0].trim();
   assert.equal(recorded?.replace(/\r\n/g, '\n'), Collection.markdown());
   for (const [category, page] of [['circular', 'circular.html'], ['landscape', 'clockclock24.html'], ['portrait', 'portrait.html']]) {
-    const html = fs.readFileSync(require.resolve('../' + page), 'utf8');
+    const html = fs.readFileSync(require.resolve('../dist/' + page), 'utf8');
     const slugs = [...html.matchAll(/data-edition="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(slugs.sort(), Collection.inCategory(category).map(entry => entry.slug).sort());
     assert.doesNotMatch(html, /classicCatalog|catalog-shortcut|完整经典目录|BUILD:MODEL-OPTIONS/);

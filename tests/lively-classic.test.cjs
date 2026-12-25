@@ -105,7 +105,7 @@ test('web edition JSON imports keep exact model settings and complete configurat
 });
 
 test('offline bundle includes all model code and native metadata at the archive root', () => {
-  const html = fs.readFileSync(require.resolve('../lively-complete/index.html'), 'utf8');
+  const html = fs.readFileSync(require.resolve('../dist/lively-complete/index.html'), 'utf8');
   assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+href=["']https?:/i);
   assert.match(html, /data-editor="0"/);
   assert.match(html, /root\.livelyPropertyListener = controller\.property/);
@@ -118,9 +118,9 @@ test('offline bundle includes all model code and native metadata at the archive 
     const expected = Spec.get(model.id).Settings.defaults;
     for (const key of ['longLength', 'shortLength', 'centerHourLength', 'duration', 'visibility']) assert.equal(model.Settings.defaults[key], expected[key], model.id + ' embeds the latest ' + key);
   }
-  const info = JSON.parse(fs.readFileSync(require.resolve('../lively-complete/LivelyInfo.json'), 'utf8'));
+  const info = JSON.parse(fs.readFileSync(require.resolve('../dist/lively-complete/LivelyInfo.json'), 'utf8'));
   assert.equal(info.Type, 1); assert.equal(info.FileName, 'index.html'); assert.equal(info.Arguments, '--pause-event true');
-  const properties = JSON.parse(fs.readFileSync(require.resolve('../lively-complete/LivelyProperties.json'), 'utf8'));
+  const properties = JSON.parse(fs.readFileSync(require.resolve('../dist/lively-complete/LivelyProperties.json'), 'utf8'));
   assert.deepEqual(properties, Spec.livelyProperties({ borderless: true }));
   assert.equal(properties.edition.items.length, 30);
   assert.equal(properties.layout, undefined);

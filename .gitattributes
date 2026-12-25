@@ -8,20 +8,11 @@
 *.png -text
 *.webp -text
 
-# Generated copies for GitHub Pages and the wallpaper hosts.
-# Keep showcase/, src/ and wallpaper/src/ visible as source.
-/index.html linguist-generated=true
-/gallery.css linguist-generated=true
-/gallery.js linguist-generated=true
-/presentation.js linguist-generated=true
-/clockclock24.html linguist-generated=true
-/portrait.html linguist-generated=true
-/circular.html linguist-generated=true
+# Keep generated previews and distributions out of language statistics.
+/docs/media/clock.svg linguist-generated=true
+/dist/** linguist-generated=true
+/dist/wallpaper/src/** -linguist-generated
 /runtime/** linguist-generated=true
-/lively-complete/** linguist-generated=true
-/lively-wallpaper/** linguist-generated=true
-/wallpaper-engine/** linguist-generated=true
-/wallpaper/* linguist-generated=true
 /downloads/** linguist-generated=true
 /assets/brand/shizhen.svg linguist-generated=true
 /assets/brand/shizhen-icon.json linguist-generated=true
