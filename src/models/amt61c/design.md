@@ -30,8 +30,6 @@ AMT61c Zephyr 的动画按表盘位置组织节奏。数字与装饰决定读时
 
 针的方向均按正面画面说明：右为三点方向，下为六点方向，左下约为七点半方向。若使用角度，朝右为 0°，顺时针为正，朝左下约为 135°。
 
-![表盘位置编号](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-map.png)
-
 ## 整体流程
 
 | 原片时间 | 动作 | 阶段边界 |
@@ -61,15 +59,11 @@ AMT61c Zephyr 的动画按表盘位置组织节奏。数字与装饰决定读时
 
 这里的起动时间是可见偏转的近似读数，不是电机真正开始运动的精确帧。
 
-![开头中央装饰列逐位置对比](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-start-vertical.png)
-
 ### 左右位置同时影响延迟
 
 固定在 `r1`，从 `c1` 到 `c7` 的装饰表盘也依次起动。左端 `R1C1` 约 3.2 秒出现明显转动，中间 `R1C4` 约 4.8 秒，右端 `R1C7` 约 6 秒。它们的姿态变化相似，主要是发生时间不同。
 
 因此，开头更接近“由左侧中心附近向右、向上下展开”的时序，而不是只按列延迟，也不是数字完成后装饰统一起动。
-
-![开头同一装饰行的左右对比](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-start-horizontal.png)
 
 ### 上下对应位置可共享节奏
 
@@ -105,17 +99,11 @@ AMT61c Zephyr 的动画按表盘位置组织节奏。数字与装饰决定读时
 
 开头显著的 `abs(r-4)` 延迟，不能直接原样套到结尾，更不能把开头倒放当作成型。
 
-![结尾中央装饰列逐位置对比](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-return-vertical.png)
-
 ### 左右仍有相位差并逐渐收束
 
 固定在 `r1`，约 40–42 秒左侧和右侧的开合姿态明显不同；随后各列逐渐靠拢，约 49–50 秒都成为朝左下重合。结尾既继承风势的左右相位差，又让这些差异在成型过程中消失。
 
 `R1C1 / R7C1`、`R2C1 / R6C1`、`R1C7 / R7C7` 的上下对应装饰组在结尾仍呈现近似相同的可见动作。纵向共享节奏的证据较强，左右共用同一瞬时姿态的证据不成立。
-
-![结尾装饰行的左右相位差](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-return-horizontal.png)
-
-![结尾上下对应装饰组](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-mirror-return.png)
 
 ### 数字针的到位顺序另行处理
 
@@ -166,7 +154,7 @@ alignDelay(r,c) = base + horizontalDelay * c + verticalDelay * abs(r - 4)
 | 结尾装饰横排 | 左右相位差逐渐收束，最终共同形成左下重合姿态。 |
 | 数字成型 | 允许不同针先后到位并保持，最终读时稳定。 |
 
-全局流程可参照[开头逐帧](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-observation-start.png)、[结尾逐帧](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-observation-end.png)和[单组双针绕转](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-observation-single-wind.png)。位置比较的辅助数据保存在[观察记录](C:/Users/win/Desktop/网页时钟/artifacts/zephyr-position-observation.json)，按 0.2 秒间隔采样，角度来自金色针轮廓的近似识别，不代表实体针编号或官方电机数据。
+位置比较按 0.2 秒间隔对原片采样，角度来自金色针轮廓的近似识别，无法推断实体针编号或官方电机数据。可结合[位置时序实现](animation.js)与[圆形款测试](../../../tests/circular.test.cjs)复核开头延迟、风势和结尾成型。
 
 ## 网页实现记录
 

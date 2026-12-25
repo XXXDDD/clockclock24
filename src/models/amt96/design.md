@@ -1,13 +1,13 @@
 # A million Times 96 · Bjarke Ingels
 
-2026-10-17 实现。独立大型号 `amt96`，96 个表盘、192 根银色针；网页横屏入口 `index.html?model=amt96`。
+2026-10-17 实现。独立大型号 `amt96`，96 个表盘、192 根银色针；横屏调试台入口 `clockclock24.html?model=amt96`。
 
 ## 原链接与媒体
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/a-million-times-96-bjarke-ingels)：177 × 125 × 7 cm，Bjarke Ingels 合作设计，洞石板面与镀银针臂。
 - [主要换时视频](https://cdn.shopify.com/videos/c/vp/92842d6272864a9f9437d9bd1c884cbf/92842d6272864a9f9437d9bd1c884cbf.HD-720p-4.5Mbps-55167783.mp4)：1008 × 720，1306 帧，约 52.240 秒，完整显示 **11:34 → 11:35**。
-- [来源记录](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-source.json)、[原片分镜](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-sequence-0.jpg)。2026-10-17 先检查原链接、产品图及两段产品媒体，再实现。
-- 产品页另有约 61.17 秒的采访、制作与展示剪辑，已查看并保存[分镜](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-sequence-1.jpg)。它含其他片段，不用于替代主要换时视频的连续时间线。
+- [来源记录](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-source.json)、[视频元数据](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-video-0.json)。2026-10-17 先检查原链接、产品图及两段产品媒体，再实现。
+- 产品页另有约 61.17 秒的采访、制作与展示剪辑，见[剪辑元数据](../../../artifacts/new-family-references/a-million-times-96-bjarke-ingels-video-1.json)。它含其他片段，不用于替代主要换时视频的连续时间线。
 
 ## 布局、字形与材质
 
@@ -29,7 +29,7 @@
 
 编排时长默认 52.2 秒，提供「对照原片」按钮，起点 11:34、目标 11:35。动画来自连续角度函数，不使用帧播放。主体动作按整片计时，其他读时重新计算进入和制动路径。
 
-从 14–40 秒图像中对 16 个分布在不同区域的表盘拟合共享角相位，使用无序双针的复数一阶、二阶矩，避免误将两针身份交换。测量中 24 秒重合帧和已进入成型的 42 秒不作相位锚点；稀疏锚点以一阶连续的单调插值连接。锚点之后按末段速度继续至收束。[相位拟合记录](../../../artifacts/new-family-references/amt96-phase-fit.json)、`artifacts/analyze-new-family-motion.py`、`artifacts/fit-amt96-motion.py` 保存方法与结果。
+从 14–40 秒图像中对 16 个分布在不同区域的表盘拟合共享角相位，使用无序双针的复数一阶、二阶矩，避免误将两针身份交换。测量中 24 秒重合帧和已进入成型的 42 秒不作相位锚点；稀疏锚点以一阶连续的单调插值连接。锚点之后按末段速度继续至收束。[相位拟合记录](../../../artifacts/new-family-references/amt96-phase-fit.json)与[原始观测](../../../artifacts/new-family-references/amt96-observations.json)可供复核。
 
 原片存在反射、遮挡和双针重合，测量是近似；全阵列 15–40 秒相对图像观测的无序双针 RMS 约 15°。局部微小速度差、具体电机停止顺序、天然石材纹理不声称完全一致。共享相位刻画四表盘图案；进入与任意读时成型路径是网页重建。
 

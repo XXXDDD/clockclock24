@@ -6,9 +6,8 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/a-million-times-120-white)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/a-million-times-120-white.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/a-million-times-120-white-product.jpg)。
 - [本款官方视频](https://cdn.shopify.com/videos/c/vp/a303689d589549d1ab49dd3ac2308382/a303689d589549d1ab49dd3ac2308382.HD-1080p-7.2Mbps-30992626.mp4)：50.960 秒、约 25.000 fps、1274 帧。
-- [分段截图](../../../../artifacts/edition-references/a-million-times-120-white-sequence.jpg)、[视频元数据](../../../../artifacts/edition-references/media.json)。截图仅用于观察，运行时不播放图片或逐帧针角。
+- [视频元数据](../../../../artifacts/edition-references/media.json)。截图仅供分析，运行时由代码计算针位。
 
 ## 布局与外观
 

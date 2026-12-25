@@ -1,12 +1,12 @@
 # ClockClock L · Tidal
 
-2026-10-17 实现并按用户复核调整。界面归入 **ClockClock 24 → Tidal · ClockClock L**，保留独立实现 `clockclockl`、24 个表盘、48 根银色针；网页横屏入口 `index.html?model=clockclockl` 继续有效。归类不改变本款尺寸、三项动作选择、原设计来源及独立保存设置。
+2026-10-17 实现。界面归入 **ClockClock 24 → Tidal · ClockClock L**，保留独立实现 `clockclockl`、24 个表盘、48 根银色针；横屏调试台入口 `clockclock24.html?model=clockclockl`。归类不改变本款尺寸、三项动作选择、原设计来源及独立保存设置。
 
 ## 原链接与媒体
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-l-tidal)：157 × 72 × 5 cm，深蓝铝制板面与镀银针臂。
 - [本款产品视频](https://cdn.shopify.com/videos/c/vp/91ac411a0c094baf96ef32338ed2c6c7/91ac411a0c094baf96ef32338ed2c6c7.HD-720p-4.5Mbps-30583308.mp4)：1280 × 720，415 帧，约 16.621 秒。已先查看产品页、图片及视频，再实现。
-- [来源记录](../../../artifacts/new-family-references/clockclock-l-tidal-source.json)、[原片分镜](../../../artifacts/new-family-references/clockclock-l-tidal-sequence-0.jpg)。来源检查日期为 2026-10-17。
+- [来源记录](../../../artifacts/new-family-references/clockclock-l-tidal-source.json)、[视频元数据](../../../artifacts/new-family-references/clockclock-l-tidal-video-0.json)。来源检查日期为 2026-10-17。
 
 ## 布局与外观
 
@@ -18,15 +18,15 @@
 
 ## 三个动作选择
 
-按用户最新要求提供 **散相旋转、斜线列波、Tidal 波浪** 三个选项；默认斜线列波。它们是同一个 Tidal 版本下的动作，不增加经典版本或型号数量。只做手动选择，没有轮播。切换后立即开始预览；每次换时、重播、自动逐分钟演示都沿用选中的动作，设置随本型号独立保存，并写入 JSON 的 `choreography`。
+提供 **散相旋转、斜线列波、Tidal 波浪** 三个选项；默认斜线列波。它们是同一个 Tidal 版本下的动作，不增加经典版本或型号数量。只做手动选择，没有轮播。切换后立即开始预览；每次换时、重播、自动逐分钟演示都沿用选中的动作，设置随本型号独立保存，并写入 JSON 的 `choreography`。
 
 | 选项 | 标识 | 动作与依据 |
 | --- | --- | --- |
 | 散相旋转 | `scatter` | 保留最早实现的散相开合：24 个表盘有不同初相位，两根针相反方向旋转；依据本款视频第一镜头 |
-| 斜线列波（默认） | `diagonal` | 先整理成平行斜线，再从右向左传播列波；按用户要求保留已有的经典斜线动作，相位曲线复用 `ClockClock24Animation.waveAt`，在本款几何上重新进入和收束 |
+| 斜线列波（默认） | `diagonal` | 先整理成平行斜线，再从右向左传播列波；保留经典斜线动作，相位曲线复用 `ClockClock24Animation.waveAt`，在本款几何上重新进入和收束 |
 | Tidal 波浪 | `tidal` | 两根针围绕向心方向反向开合，内侧先动、外侧稍后加入；依据本款斜视镜头经平面校正后的观察，单独拟合相位与半径延迟 |
 
-这里的三个动作选项不等同于官方三种运行模式。[官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-l-tidal)及[用户手册 1.4，第 15 页](https://www.humanssince1982.com/cdn/shop/files/CCL_General_User_Manual_1.4.pdf?v=13685419692918020651)说明的三种模式是 Active、Original、Minimal；Active 本身会逐分钟循环多套编排。短片不能证明官方仅有三套动画；本网页按用户要求提供上述三选一，不实现官方全套模式或编排总库。
+这里的三个动作选项不等同于官方三种运行模式。[官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-l-tidal)及[用户手册 1.4，第 15 页](https://www.humanssince1982.com/cdn/shop/files/CCL_General_User_Manual_1.4.pdf?v=13685419692918020651)说明的三种模式是 Active、Original、Minimal；Active 本身会逐分钟循环多套编排。短片不能证明官方仅有三套动画；本网页提供上述三选一，不实现官方全套模式或编排总库。
 
 ## 原片拆解与实现
 
@@ -36,11 +36,11 @@
 | 约 7.5–10.9 s | 切为斜视与聚光特写；不同于散相旋转，表盘围绕向心方向协同开合，内侧先动、外侧稍后加入 | 独立拆解为 Tidal 波浪；校正透视后拟合半径延迟、初始开角与角相位 |
 | 约 11–16.6 s | 回到正视，各针减速并形成 09:35 | 用于确认各套动作的收束方式和最终字形，不另算一套动作 |
 
-原片没有稳定起始读时，也没有完整、连续的换时周期。三套网页流程均为 **42 秒**，42 秒不是官方周期；09:34 为网页示例起点。散相旋转前 6 秒进入运动姿态，6–32 秒开合，之后逐针减速读时。Tidal 整理至向心双针姿态，约 6 秒起按半径先后开合，约 30 秒起逐针归时。斜线使用原有 CC24 阶段比例并整体归一到 42 秒：拆字归队、斜线停留、逐列流动、数字成型。短片未展示的开头、中段延续、完整制动和其他读时属于重建；斜线是用户要求保留的已有动作，不将它称为本款短片完整测量所得。
+原片没有稳定起始读时，也没有完整、连续的换时周期。三套网页流程均为 **42 秒**，42 秒不是官方周期；09:34 为网页示例起点。散相旋转前 6 秒进入运动姿态，6–32 秒开合，之后逐针减速读时。Tidal 整理至向心双针姿态，约 6 秒起按半径先后开合，约 30 秒起逐针归时。斜线使用原有 CC24 阶段比例并整体归一到 42 秒：拆字归队、斜线停留、逐列流动、数字成型。短片未展示的开头、中段延续、完整制动和其他读时属于重建；斜线沿用 CC24 的动作，不将它称为本款短片完整测量所得。
 
-第一镜头的 24 组初相位与速度保存在 `animation.js`，[拟合记录](../../../artifacts/new-family-references/clockclockl-motion-fit.json)注明来源范围。银针深色反射、重合与遮挡使角度识别存在歧义，拟合不是官方电机数据；全体无序双针相对图像观测 RMS 约 13.6°，第 8、23 个表盘的不确定性较大。速度近似为该镜头平均值，不声称逐帧复刻加速度。图像观测及处理脚本保存在 `artifacts/new-family-references/`、`artifacts/analyze-ccl-motion.py` 和 `artifacts/fit-ccl-motion.py`。
+第一镜头的 24 组初相位与速度保存在 `animation.js`，[拟合记录](../../../artifacts/new-family-references/clockclockl-motion-fit.json)注明来源范围。银针深色反射、重合与遮挡使角度识别存在歧义，拟合不是官方电机数据；全体无序双针相对图像观测 RMS 约 13.6°，第 8、23 个表盘的不确定性较大。速度近似为该镜头平均值，不声称逐帧复刻加速度。可对照[图像观测](../../../artifacts/new-family-references/clockclockl-observations.json)复核。
 
-Tidal 复核材料见[透视校正分镜](../../../artifacts/new-family-references/ccl-recheck/radial-rectified.jpg)、[原始角度观察](../../../artifacts/new-family-references/ccl-recheck/segment-observations.json)及[拟合参数](../../../artifacts/new-family-references/ccl-recheck/segment-fit.json)。约 7.65–10.8 秒镜头显示初始开角约 14.53°、半径延迟约 0.395 秒／轴距、巡航角速度约 32.89°／秒、启动缓冲约 0.159 秒。轨迹是连续函数，保留向外累计加入的波纹；不复制摄影机、聚光变化或剪辑跳变。金属在聚光下会同时出现黑针、银针和重影，自动观察有误检；[人工核对的清晰测量点](../../../tests/fixtures/ccl-tidal-checked.json)用于验收，不将全阵列自动识别值当作准确的电机数据。
+Tidal 的[拟合参数](animation.js)见 `radial`。约 7.65–10.8 秒镜头显示初始开角约 14.53°、半径延迟约 0.395 秒／轴距、巡航角速度约 32.89°／秒、启动缓冲约 0.159 秒。轨迹是连续函数，保留向外累计加入的波纹；不复制摄影机、聚光变化或剪辑跳变。金属在聚光下会同时出现黑针、银针和重影，自动观察有误检；[人工核对的清晰测量点](../../../tests/fixtures/ccl-tidal-checked.json)用于验收，不将全阵列自动识别值当作准确的电机数据。
 
 进入运动及回归数字使用位置与速度连续的插值。保留各针转向，制动距离不足时才增加一圈。切换动作时先取旧轨迹的位置和速度，再建立新轨迹；重播、播放中换目标、12/24 小时制及其他读时均连续计算，不播放视频帧。界面保留本款原片链接，**不提供完整原片时长对照按钮**。
 

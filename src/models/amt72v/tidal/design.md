@@ -6,8 +6,7 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/a-million-times-72v-tidal)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/a-million-times-72v-tidal.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/a-million-times-72v-tidal-product.jpg)。
-- 检查了产品图库 `media`、页面中的视频地址及来源型号；图库无本款视频。公共宣传视频排除，按新规则使用大型号默认动作。
+- 检查了产品图库 `media`、页面中的视频地址及来源型号；图库无本款视频。公共宣传视频未用作依据，换时沿用同型号的默认动作。
 
 ## 布局与外观
 
@@ -23,7 +22,7 @@
 | --- | --- |
 | 产品图库 | 没有本款产品视频；静态图用于核对板面和针臂颜色。 |
 | 页面公共视频 | 为其他型号的环境宣传片，不作为本型号的动作来源。 |
-| 网页换时 | 按用户新规则沿用已实现的 AMT72v Black Sterling 默认动作，仅调整配色。 |
+| 网页换时 | 沿用 AMT72v Black Sterling 默认动作，仅调整配色。 |
 
 网页完整换时：**38.0 秒**。动画：**默认动作 · 列间相位与双速成型**。
 

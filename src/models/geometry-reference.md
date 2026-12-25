@@ -31,16 +31,14 @@
 
 ## 证据与复核
 
-- 处理脚本：[projective-calibration.py](../../artifacts/geometry-reference/projective-calibration.py)。输入为六个矩形版本的 `artifacts/*-reference-frames/000.00.png`、Zephyr 的 `artifacts/zephyr-reference-frames/frame-000.png`，以及 CC9 的[官方产品图](https://www.humanssince1982.com/cdn/shop/files/CC9_White_9962bd20-4dd1-44e9-bf1e-469636830106.png?v=1760521102&width=500)截图。视频来源见各型号的 `motionReference`。
-- [完整测量记录](../../artifacts/geometry-reference/projective/measurements.json)：包含参考图四角、单应矩阵、每个表盘的测量、独立验证误差与模型回投影误差。
-- 正视图为 `artifacts/geometry-reference/projective/<型号>-rectified.png`，叠图为同目录的 `<型号>-reprojection.png`。上一轮参数的测量记录保存在 `before/`。
+- 六个矩形版本和 Zephyr 使用各自动作视频的首帧，CC9 使用[官方产品图](https://www.humanssince1982.com/cdn/shop/files/CC9_White_9962bd20-4dd1-44e9-bf1e-469636830106.png?v=1760521102&width=500)。视频来源见各型号的 `motionReference`。
 - [自动验收数据](../../tests/fixtures/classic-geometry.json)：由参考图测量导出，记录独立的轴心／中心线、平面到原图的矩阵、表盘半径与节距。测试在横屏、竖屏、小画布下核对比例并投回原图验证，不通过修改投影矩阵来补偿模型误差。
-- ClockClock L 与 AMT96 的[独立校准脚本](../../artifacts/analyze-new-family-geometry.py)、[测量记录](../../artifacts/new-family-references/geometry.json)及[验收数据](../../tests/fixtures/new-family-geometry.json)另外保留。前者使用本款正面产品图，后者使用主要换时视频 0 秒帧（11:34）；不借用其他大型号的板边或轴距。24／96 个轴心回投影最大误差分别为 1.35／2.20 px；[ClockClock L 叠图](../../artifacts/new-family-references/clockclockl-reprojection.png)和[AMT96 叠图](../../artifacts/new-family-references/amt96-reprojection.png)同时显示板边、表盘和读时针臂。
+- ClockClock L 与 AMT96 的[测量记录](../../artifacts/new-family-references/geometry.json)及[验收数据](../../tests/fixtures/new-family-geometry.json)另外保留。前者使用本款正面产品图，后者使用主要换时视频 0 秒帧（11:34）；不借用其他大型号的板边或轴距。24／96 个轴心回投影最大误差分别为 1.35／2.20 px。
 
-运行脚本会重新生成测量、对照图和验收数据。网页运行只使用固定的设计参数，不依赖这些图片或图像处理工具。
+可用[几何测试](../../tests/classic.test.cjs)复核投影误差。网页运行只使用固定的设计参数，不依赖这些图片或图像处理工具。
 
 ## 后续同型号版本的参考基准
 
 本轮校准作为后续同型号配色、材质与动画版本的几何起点。接入时先查对应大型号的板面比例、阵列、轴距、表盘与针臂尺度，并注明沿用的基准版本；配色、材质表现和编排使用该经典版本自身的官方来源。参考中出现的几何差异另行记录和校准。
 
-原图、平面变换、正视图、回投影叠图和误差记录一起保留，后续可复核并复用已有测量。
+原图和回投影叠图仅保存在本地，公开数据见[参考资料说明](../../artifacts/README.md)。

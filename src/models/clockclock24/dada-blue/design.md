@@ -6,9 +6,8 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/cc24-dada-blue)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/cc24-dada-blue.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/cc24-dada-blue-product.jpg)。
 - [本款官方视频](https://cdn.shopify.com/videos/c/vp/7b84afa6bf7d458594d29c24cc273d3a/7b84afa6bf7d458594d29c24cc273d3a.HD-1080p-7.2Mbps-35307977.mp4)：47.360 秒、约 25.000 fps、1184 帧。
-- [分段截图](../../../../artifacts/edition-references/cc24-dada-blue-sequence.jpg)、[视频元数据](../../../../artifacts/edition-references/media.json)。截图仅用于观察，运行时不播放图片或逐帧针角。
+- [视频元数据](../../../../artifacts/edition-references/media.json)。截图仅供分析，运行时由代码计算针位。
 
 ## 布局与外观
 

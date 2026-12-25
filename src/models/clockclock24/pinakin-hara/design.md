@@ -6,9 +6,8 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-24-pinakin-hara)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/clockclock-24-pinakin-hara.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/clockclock-24-pinakin-hara-product.jpg)。
 - [本款官方视频](https://cdn.shopify.com/videos/c/vp/2a7b147708ed461590a4e94cea73cdf2/2a7b147708ed461590a4e94cea73cdf2.HD-1080p-7.2Mbps-74979670.mp4)：10.244 秒、约 29.970 fps、307 帧。
-- [分段截图](../../../../artifacts/edition-references/clockclock-24-pinakin-hara-sequence.jpg)、[视频元数据](../../../../artifacts/edition-references/media.json)。截图仅用于观察，运行时不播放图片或逐帧针角。
+- [视频元数据](../../../../artifacts/edition-references/media.json)。截图仅供分析，运行时由代码计算针位。
 
 ## 布局与外观
 

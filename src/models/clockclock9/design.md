@@ -12,7 +12,7 @@
 
 官方页面描述完整动画持续 1–2 分钟，这段短片只提供一次成型片段，不能据此推定完整舞蹈或所有时间的官方路径。网页完整换时固定 18 秒，通过播放速度调试节奏；从上一读时追齐斜直线的开头、其他目标时间的路径以及播放中换时，均为本项目补足的重建规则。
 
-以[参考逐帧图](C:/Users/win/Desktop/网页时钟/artifacts/cc9-reference-sequence.png)和[动作细节](C:/Users/win/Desktop/网页时钟/artifacts/cc9-reference-detail.png)作为主要视觉依据。[轮廓观察数据](C:/Users/win/Desktop/网页时钟/artifacts/cc9-reference-observation.json)由小尺寸、斜视画面的深色针影近似识别，包含透视、阴影和轴心位置误差；角度无实体针编号，不直接作为精确电机数据或运行时关键帧。
+通过逐帧比对斜视画面中的深色针影估计角度。透视、阴影和轴心定位都会带来误差，无法辨认实体针的编号。[动画实现](animation.js)用连续函数计算针位，可通过[圆形款测试](../../../tests/circular.test.cjs)复核。
 
 ## 布局与外观
 

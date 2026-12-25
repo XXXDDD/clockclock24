@@ -8,7 +8,7 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-24-black)：尺寸为 90 × 40 cm，24 个表盘、48 根指针，支持 12／24 小时。官方有多个编排和三种播放模式；本次视频只覆盖其中一套。
 - [官方动作原片](https://cdn.shopify.com/videos/c/vp/26052ba4fa56402987fa920391ed224c/26052ba4fa56402987fa920391ed224c.HD-1080p-7.2Mbps-30411181.mp4)：1620 × 1080，约 25 fps，1002 帧，总长约 40.08 秒，09:34 → 09:35。
-- [完整分段截图](../../../artifacts/cc24-reference-sequence.png)、[表盘动作对照](../../../artifacts/cc24-reference-detail.png)、[来源记录](../../../artifacts/cc24-reference-source.json)、[轮廓观察数据](../../../artifacts/cc24-reference-observation.json)。可用 `artifacts/analyze-cc24-reference.py` 重新提取。
+- 对照[列波实现](animation.js)与[回归测试](../../../tests/clockclock24.test.cjs)，可核对各阶段的相位及读时。
 
 原片是正面固定镜头。亮色轮廓可以判断姿态、同列同步和列间时差；重叠时无法辨别两根实体针的身份。观察数据不是电机轨迹。网页从任意时间整理到斜线的路线、其他目标时间的成型路径、速度插值及中途换时均为重建规则；不据此宣称还原所有官方舞蹈。
 

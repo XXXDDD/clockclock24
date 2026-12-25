@@ -8,11 +8,10 @@
 
 - [AMT72 Black 官方产品页](https://www.humanssince1982.com/en-int/products/a-million-times-72-black)，板面比例 173∶95，12 列 × 6 行，共 72 个双针表盘。
 - [本轮选择的完整官方视频](https://cdn.shopify.com/videos/c/vp/323e6a7bd18c49a1a9a91e63652ae536/323e6a7bd18c49a1a9a91e63652ae536.HD-1080p-7.2Mbps-32752435.mp4)：1620 × 1080、约 25 fps、1084 帧、43.36 秒，首尾为 09:34 → 09:35。
-- [来源记录](../../../artifacts/amt72-black-reference-source.json)、[完整分段图](../../../artifacts/amt72-black-reference-sequence.png)、[表盘细节](../../../artifacts/amt72-black-reference-detail.png)、[轮廓观察](../../../artifacts/amt72-black-reference-observation.json)。`artifacts/analyze-amt72-reference.py` 可重新提取。
 
 另核对了[Black Sterling 官方视频](https://cdn.shopify.com/videos/c/vp/bc5a96c9728845bbbafb646c740ce339/bc5a96c9728845bbbafb646c740ce339.HD-1080p-7.2Mbps-31210951.mp4)，其 28.76 秒片段展示从左向右的斜线列波，片尾仍在运动，与本次放射涟漪是不同设计；不合并到本轮实现。
 
-正面画面能确认针臂轮廓、中心放射、开合方向、半径延迟和归位时段。两针重叠时无法辨别实体电机身份；低亮度阴影、轴心估计、透视与采样都有误差。本文记录可见运动关系，网页的连续速度曲线、实体针编号、其他时间的路径与中途换时属于重建规则。实现后的[原片／网页并排图](../../../artifacts/amt72-reference-vs-remaster.png)覆盖读时、向心、开合和结束状态。
+正面画面能确认针臂轮廓、中心放射、开合方向、半径延迟和归位时段。两针重叠时无法辨别实体电机身份；低亮度阴影、轴心估计、透视与采样都有误差。本文记录可见运动关系，网页的连续速度曲线、实体针编号、其他时间的路径与中途换时属于重建规则。可对照[动画实现](animation.js)与[回归测试](../../../tests/amt72.test.cjs)，核对读时、向心、开合和结束状态。
 
 ## 布局、字形与外观
 

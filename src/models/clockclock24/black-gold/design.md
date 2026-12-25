@@ -6,9 +6,8 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-24-black-gold)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/clockclock-24-black-gold.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/clockclock-24-black-gold-product.jpg)。
 - [本款官方视频](https://cdn.shopify.com/videos/c/vp/02d92f5a9f16446bbffc2eb6399ed3c1/02d92f5a9f16446bbffc2eb6399ed3c1.HD-1080p-7.2Mbps-30469617.mp4)：42.040 秒、约 25.000 fps、1051 帧。
-- [分段截图](../../../../artifacts/edition-references/clockclock-24-black-gold-sequence.jpg)、[视频元数据](../../../../artifacts/edition-references/media.json)。截图仅用于观察，运行时不播放图片或逐帧针角。
+- [视频元数据](../../../../artifacts/edition-references/media.json)。截图仅供分析，运行时由代码计算针位。
 
 ## 布局与外观
 

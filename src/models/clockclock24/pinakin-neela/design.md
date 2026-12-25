@@ -6,9 +6,8 @@
 
 - [官方产品页](https://www.humanssince1982.com/en-int/products/clockclock-24-pinakin-neela)。
 - [产品图库与媒体登记](../../../../artifacts/edition-references/clockclock-24-pinakin-neela.json)、[检查清单](../../../../artifacts/edition-references/inventory.json)。
-- [官方产品图](../../../../artifacts/edition-references/clockclock-24-pinakin-neela-product.jpg)。
 - [本款官方视频](https://cdn.shopify.com/videos/c/vp/2d4c49356f2640b482c466d136ba9eaf/2d4c49356f2640b482c466d136ba9eaf.HD-1080p-7.2Mbps-74958665.mp4)：11.044 秒、约 29.970 fps、331 帧。
-- [分段截图](../../../../artifacts/edition-references/clockclock-24-pinakin-neela-sequence.jpg)、[视频元数据](../../../../artifacts/edition-references/media.json)。截图仅用于观察，运行时不播放图片或逐帧针角。
+- [视频元数据](../../../../artifacts/edition-references/media.json)。截图仅供分析，运行时由代码计算针位。
 
 ## 布局与外观
 
